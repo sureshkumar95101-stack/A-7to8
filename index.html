@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Planner</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="calculator.css">
+    <link rel="stylesheet" href="todo.css">
+    <link rel="stylesheet" 
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+</head>
+<body>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+     <!-- Header Section -->
+    <header class="px-1 header sticky-top">
+    <nav class="navbar navbar-expand-lg bg-body-light">
+
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">
+               <img src="pic-1.jpg" style="width: 40px; height: 40px;;" alt="">
+              <spam class="brand">Personal </spam>Work</a> 
+
+            <div class="collapse navbar-collapse" id="navbarToogler">
+                <ul class="navbar-nav ms-5 me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                    
+                    </li>
+                    <li class="nav-item">
+                    <a class="nav-link" href="#todolist">                       
+                        To-Do List</a>
+                    </li>
+                    <li class="nav-item">
+                    <a class="nav-link" href="#expenses">                       
+                        Calculator</a>
+                    </li>
+                </ul>
+                                 
+            </div>
+
+            <button class="navbar-toggler nav_togg" type="button" data-bs-toggle="collapse" data-bs-target="#navbarToogler" aria-controls="navbarToogler" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+            </button>   
+
+            <div class="display_clock d-flex">
+             <p id="date-display" class="me-2"></p>
+             <p id="clock-display"></p>
+            </div>
+        </div>
+    </nav>   
+        
+    </header>
+    
+    <main class="main">
+          <!-- Hero Section -->
+    <section id="hero" class="hero section dark-background">
+
+
+      <div class="container text-center" data-aos="fade-up" data-aos-delay="100">
+        <div class="row justify-content-center">
+          <div class="col-lg-8">
+            <h2>Welcome To The Task </h2>
+            <h5>Day By Day Task</h5>           
+          </div>
+        </div>
+      </div>
+
+    </section><!-- /Hero Section -->
+
+    <!-- About Section -->
+    <section id="about" class="about section py-3">
+      <div class="container">
+        <div class="row mt-4">
+          <div class="col-lg-8 mx-auto text-center mb-5">
+            <h2 class="section-heading">Take control of your time and achieve your Task!</h2>
+            
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- Expenses Section -->
+    <!-- <section id="expenses" class="expenses section py-3">
+
+      <div class="container">
+
+        <div class="row mt-4">
+          <div class="col-lg-8 mx-auto text-center mb-5">
+            <h2 class="section-heading">Manage Your Monthly Expenses</h2>
+          </div>
+        </div>
+
+        <div class="row align-items-center gy-5"> -->
+
+         <!-- To-do List Section -->
+    <section id="todolist" class="todolist section py-3">
+      <div class="container">
+        <div class="row mt-4">
+          <div class="col-lg-8 mx-auto text-center mb-5">
+            <h2 class="section-heading">Manage Your Daily Task</h2>
+          </div>
+        </div>
+
+         <!-- Add new Task -->
+        <div class="row align-items-center gy-5">
+         
+          <div class="col-lg-8" id="taskDiv">
+         
+            <div class="content-wrapper">
+             <h3 class="mb-4 ms-5 fw-bold ">Add New Task</h3>
+
+             <div>
+               <form>
+                  <div class="mb-3">
+                  <label class="col-form-label fw-bold">Task Date:</label>
+                  <input type="date" class="form-control" id="new-task-date">
+                </div>
+                <div class="mb-3">
+                  <label class="col-form-label fw-bold">Task Details:</label>
+                  <input type="text" class="form-control" id="new-task-detail" maxlength="20">
+                </div>
+
+                <div class="mb-3">
+                  <label class="col-form-label fw-bold">Task Priority:</label>
+                  <select  class="form-control"  name="priority" id="optPriority">
+                    <option value="high">High</option>
+                    <option value="medium">Medium</option>
+                    <option value="low">Low</option>
+                  </select>
+                </div>
+                
+              </form>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-primary" id="btnEdit" onclick="editTask()">Edit</button>
+              <button type="button" class="btn btn-primary" id="btnCancel" onclick="cancel()">Cancel</button>              
+              <button type="button" class="btn btn-primary" id="btnAdd" onclick="addNewTask()">Add</button>
+            </div>
+            </div>
+          </div>
+        </div>
+
+
+         <!-- to do list -->
+        <div class="row align-items-center gy-5">
+         
+          <div class="col-lg-10" id="taskDiv">
+            <div class="content-wrapper">
+             <h3 class="mb-4 ms-5 fw-bold ">To-do List</h3>
+
+             <ul class="nav nav-tabs" id="myTab" role="tablist">
+              <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="all-tab" data-bs-toggle="tab" data-bs-target="#all-tab-pane" type="button" role="tab" aria-controls="all-tab-pane" aria-selected="true">All</button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button class="nav-link" id="active-tab" data-bs-toggle="tab" data-bs-target="#active-tab-pane" type="button" role="tab" aria-controls="active-tab-pane" aria-selected="false" onclick="updateActiveTodolist()">Active</button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button class="nav-link" id="completed-tab" data-bs-toggle="tab" data-bs-target="#completed-tab-pane" type="button" role="tab" aria-controls="completed-tab-pane" aria-selected="false" onclick="updateCompletedTodolist()">Completed</button>
+              </li>              
+            </ul>
+            <div class="tab-content" id="myTabContent">
+              <div class="tab-pane fade show active" id="all-tab-pane" role="tabpanel" aria-labelledby="all-tab" tabindex="0">
+                 <ul class="list-group mb-0" id="allTask">                   
+                  </ul>
+              </div>
+              <div class="tab-pane fade" id="active-tab-pane" role="tabpanel" aria-labelledby="active-tab" tabindex="0">
+                <ul class="list-group mb-0" id="activeTask">                   
+                </ul>
+              </div>
+              <div class="tab-pane fade" id="completed-tab-pane" role="tabpanel" aria-labelledby="completed-tab" tabindex="0">
+                <ul class="list-group mb-0" id="completedTask">                   
+                </ul>
+              </div>
+            </div>
+            </div>
+          </div>
+        </div>
+
+         <!-- Calculator -->
+          <div class="col-lg-3">
+             <h3 class="mb-4 ms-5 fw-bold ">Calculator</h3>
+          <div class="cal-grid">
+
+            <div class="calc">
+            <input type="text" id="txtOutput" value="0" disabled>
+
+            <button type="button" class="btnCal" onclick="cleartxt()">CE</button>       
+            <button type="button" class="btnCal" onclick="display('%')">%</button>
+            <button type="button" class="btnCal" onclick="display('/')">/</button>
+            <button type="button" class="btnCal" onclick="del()"><i class="fa-solid fa-delete-left"></i></button>
+            
+            <button type="button" class="btnCal" onclick="display('1/x')">1/x</button>
+            <button type="button" class="btnCal" onclick="display('sqr')">x<sup>2</sup></button>
+            <button type="button" class="btnCal" onclick="display('cub')">x<sup>3</sup></button>
+            <button type="button" class="btnCal" onclick="display('√')">√x</button>
+
+            <button type="button" class="btnCal" onclick="display('7')">7</button>
+            <button type="button" class="btnCal" onclick="display('8')">8</sup></button>
+            <button type="button" class="btnCal" onclick="display('9')">9</sup></button>
+            <button type="button" class="btnCal" onclick="display('*')">*</button>
+
+            <button type="button" class="btnCal" onclick="display('4')">4</button>
+            <button type="button" class="btnCal" onclick="display('5')">5</sup></button>
+            <button type="button" class="btnCal" onclick="display('6')">6</sup></button>
+            <button type="button" class="btnCal" onclick="display('-')">-</button>
+
+            <button type="button" class="btnCal" onclick="display('1')">1</button>
+            <button type="button" class="btnCal" onclick="display('2')">2</sup></button>
+            <button type="button" class="btnCal" onclick="display('3')">3</sup></button>
+            <button type="button" class="btnCal" onclick="display('+')">+</button>
+
+            <button type="button" class="btnCal" onclick="display('neg')">+/-</button>
+            <button type="button" class="btnCal" onclick="display('0')">0</sup></button>
+            <button type="button" class="btnCal" onclick="display('.')">.</sup></button>
+            <button type="button" class="btnCal" onclick="calculate()">=</button>
+          </div>
+    
+    
+              <script src="calculator.js"></script>            
+          </div>   
+          </div>           
+          <!-- Calculator -->
+
+
+      </div>
+      <script src="todolist.js"></script>
+    </section>
+    <!-- To-do List Section -->
+    </main>
+
+
+
+<!-- Footer -->
+    <footer class="bg-body-tertiary text-center">
+  <!-- Grid container -->
+  <div>
+    <!-- Section: Social media -->
+    <section class="footer">
+      <!-- Facebook -->
+      <a
+      data-mdb-ripple-init
+        class="btn text-white btn-floating m-1"
+        style="background-color: #3b5998;"
+        href="#!"
+        role="button"
+        ><i class="fab fa-facebook-f"></i
+      ></a>
+
+      <!-- Twitter -->
+      <a
+        data-mdb-ripple-init
+        class="btn text-white btn-floating m-1"
+        style="background-color: #55acee;"
+        href="#!"
+        role="button"
+        ><i class="fab fa-twitter"></i
+      ></a>
+
+      <!-- Google -->
+      <a
+        data-mdb-ripple-init
+        class="btn text-white btn-floating m-1"
+        style="background-color: #e78e82;"
+        href="#!"
+        role="button"
+        ><i class="fab fa-google"></i
+      ></a>
+
+      <!-- Instagram -->
+      <a
+        data-mdb-ripple-init
+        class="btn text-white btn-floating m-1"
+        style="background-color: #cc1035;"
+        href="#!"
+        role="button"
+        ><i class="fab fa-instagram"></i
+      ></a>
+
+      <!-- Linkedin -->
+      <a
+        data-mdb-ripple-init
+        class="btn text-white btn-floating m-1"
+        style="background-color: #0082ca;"
+        href="#!"
+        role="button"
+        ><i class="fab fa-linkedin-in"></i
+      ></a>
+      <!-- Github -->
+      <a
+        data-mdb-ripple-init
+        class="btn text-white btn-floating m-1"
+        style="background-color: #333333;"
+        href="#!"
+        role="button"
+        ><i class="fab fa-github"></i
+      ></a>
+    </section>
+    <!-- Section: Social media -->
+  </div>
+  <!-- Grid container -->
+
+  <!-- Copyright -->
+  <div class="text-center p-3" style="background-color: rgba(0, 0, 0, 0.05);">
+    © 2026 Copyright:
+    <a class="text-body" href="#hero">Sureshkumar95101@gmail.com</a>
+  </div>
+  <!-- Copyright -->
+    </footer>
+
+<script>
+  AOS.init();
+</script>
+<script src="index.js"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+
+.cal-grid{
+    width: 200px;
+    height: 350px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.calc{
+    padding: 50px;
+    margin: 50px;
+    border: 2px solid wheat;
+    display: grid;
+    grid-template-columns: repeat(5,1fr);
+    gap: 20px;
+    box-shadow: 5px 5px 5px 0px rgba(0,0,0,0.75);
+    border-radius: 15px;
+    justify-content: center;
+
+}
+ 
+
+#txtOutput {
+    grid-column: span 4;
+    height: 30px;
+    background-color: rgb(138, 214, 237);
+    text-align: right;
+    font-weight: bold;
+    font-size: medium;     
+}
+
+.btnCal {    
+    font-weight: bold;
+    width: 50px;
+    height: 30px;
+    border-radius: 50px;
+    box-shadow: 5px 5px 5px 0px rgba(0,0,0,0.75);  
+}
+
+button:hover{
+    box-shadow: 0px 0px 0px 0px rgba(0,0,0,0.75);  
+}
+
+@media (max-width: 768px) {
+  .cal-grid{
+    margin-left: 40px;
+  }
+}

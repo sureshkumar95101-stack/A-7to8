@@ -1,0 +1,167 @@
+:root { 
+  --background-color: rgb(155, 171, 73);
+  --background-color-light: rgb(77, 203, 210);
+  --default-color: black ; 
+  /* --text-color: #0a0a0a;  */
+  --text-color: black; 
+  --text-color-light: white;
+  --heading-color: #1f2f31; 
+  --brand-color: #3fb5d3; 
+}
+
+body, main{
+    color: var(--text-color);
+	background-color: var(--background-color-light);
+}
+
+
+.brand, .home_color{
+    color: var(--text-color);
+}
+
+.header {
+  color: var(--text-color);
+  background-color: var(--background-color-light); 
+  transition: all 0.5s;
+  z-index: 997;
+  
+}
+.footer {
+  width: 100% !important;
+  height: 30px !important;
+  background-color: var(--background-color-light); 
+}
+
+.nav-item a:hover {
+  color: var(--text-color);
+  font-size: 20px;
+}
+
+.display_clock {
+  font-size: medium;
+  font-weight: bold;
+}
+
+@media (max-width: 1200px) {
+  .container-fluid .logo {
+    order: 0;
+  }
+
+  .container-fluid .display_clock  {
+    order: 1;
+  }
+
+  .container-fluid #navbarToogler {
+    order: 3;
+  }
+
+  .container-fluid .nav_togg {
+    order: 2;
+  }
+} 
+
+section,
+.section {
+  color: var(--default-color);
+  background-color: var(--background-color);
+  padding: 60px 0;
+}
+
+
+.hero {
+  width: 100%;
+  min-height: 60vh;
+  position: relative;
+  padding: 80px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+}
+
+
+.hero .container {
+  position: relative;
+  z-index: 3;
+}
+
+.hero h2 {
+  margin: 0;
+  font-size: 48px;
+  font-weight: 700;
+  color: var(--text-color);
+  
+}
+
+.hero h5 {
+  margin: 10px 0 0 0;
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--text-color);
+}
+
+.hero .btn-get-started {
+  background-color: var(--accent-color);
+  color: var(--default-color);
+  font-weight: 400;
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  display: inline-block;
+  padding: 10px 40px;
+  margin: 30px 0 0 0;
+  border-radius: 4px;
+  transition: 0.5s;
+}
+
+.hero .btn-get-started:hover {
+  background: color-mix(in srgb, var(--accent-color) 90%, white 15%);
+}
+
+
+
+.about, .expenses, .todolist {
+ background: radial-gradient(circle,rgba(255, 255, 255, 1) 0%, rgb(167, 202, 209) 100%);
+}
+
+.section-heading {
+  font-size: 2rem;
+  font-weight: 400;
+  line-height: 1.2;
+  margin-bottom: 2rem;
+  background: linear-gradient(135deg, #1f2f31, var(--brand-color));
+  background-clip: text;
+  color: transparent;
+}
+
+
+.content-wrapper{
+  margin-left: 200px !important;
+}
+
+@media (max-width: 768px) {
+  .hero h2 {
+    font-size: 32px;
+  }
+
+  .hero p {
+    font-size: 18px;
+  }
+
+  .content-wrapper{
+  margin-left: 5px !important;
+}
+}
+
+#balance{
+  color: var(--brand-color);
+}
